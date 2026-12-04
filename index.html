@@ -1,0 +1,1330 @@
+<div id="thompson-waste-app-root" class="tw-app-root">
+  <style>
+    .tw-app-root {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      color: #0f172a;
+      background-color: #f8fafc;
+      border-radius: 16px;
+      padding: 16px;
+      box-sizing: border-box;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .tw-app-root *, .tw-app-root *::before, .tw-app-root *::after {
+      box-sizing: border-box;
+    }
+    .tw-header {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      color: #ffffff;
+      border-radius: 16px;
+      padding: 20px 24px;
+      margin-bottom: 18px;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.12);
+    }
+    .tw-header-badge {
+      display: inline-block;
+      background: rgba(56, 189, 248, 0.18);
+      color: #7dd3fc;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    .tw-header h2 {
+      margin: 0 0 6px 0;
+      font-size: 22px;
+      font-weight: 800;
+      color: #ffffff;
+      line-height: 1.25;
+    }
+    .tw-header p {
+      margin: 0;
+      font-size: 14px;
+      color: #cbd5e1;
+      line-height: 1.5;
+    }
+    .tw-search-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 14px 16px;
+      margin-bottom: 18px;
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.04);
+      position: relative;
+    }
+    .tw-search-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+    .tw-search-input-wrap {
+      position: relative;
+      flex: 1 1 260px;
+    }
+    .tw-search-input {
+      width: 100%;
+      padding: 12px 14px;
+      font-size: 14px;
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      background: #f8fafc;
+      color: #0f172a;
+      outline: none;
+    }
+    .tw-search-input:focus {
+      border-color: #0284c7;
+      background: #ffffff;
+      box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.15);
+    }
+    .tw-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 11px 16px;
+      font-size: 13px;
+      font-weight: 700;
+      border-radius: 12px;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .tw-btn-primary {
+      background: #0284c7;
+      color: #ffffff;
+    }
+    .tw-btn-primary:hover {
+      background: #0369a1;
+    }
+    .tw-btn-secondary {
+      background: #f1f5f9;
+      color: #1e293b;
+      border-color: #cbd5e1;
+    }
+    .tw-btn-secondary:hover {
+      background: #e2e8f0;
+    }
+    .tw-suggestions {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: calc(100% + 6px);
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.14);
+      z-index: 1200;
+      max-height: 240px;
+      overflow-y: auto;
+      display: none;
+    }
+    .tw-suggestion-item {
+      padding: 10px 14px;
+      font-size: 13px;
+      cursor: pointer;
+      border-bottom: 1px solid #f1f5f9;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .tw-suggestion-item:hover {
+      background: #f0f9ff;
+    }
+    .tw-search-status {
+      margin-top: 8px;
+      font-size: 13px;
+      color: #475569;
+      display: none;
+    }
+    .tw-main-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+    @media (min-width: 960px) {
+      .tw-main-grid {
+        grid-template-columns: 1.15fr 0.85fr;
+      }
+    }
+    .tw-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 16px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+    .tw-card-title {
+      font-size: 16px;
+      font-weight: 800;
+      margin: 0 0 4px 0;
+      color: #0f172a;
+    }
+    .tw-card-sub {
+      font-size: 13px;
+      color: #64748b;
+      margin: 0 0 12px 0;
+    }
+    .tw-zone-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .tw-zone-pill {
+      padding: 8px 12px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 700;
+      border: 1.5px solid #cbd5e1;
+      background: #f8fafc;
+      color: #1e293b;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+    }
+    .tw-zone-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+    .tw-map-wrap {
+      width: 100%;
+      height: 460px;
+      min-height: 420px;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid #cbd5e1;
+      background: #e2e8f0;
+      position: relative;
+    }
+    #tw-leaflet-map {
+      width: 100%;
+      height: 100%;
+      min-height: 420px;
+      z-index: 1;
+    }
+    .tw-zone-map-label {
+      background: rgba(15, 23, 42, 0.88);
+      color: #ffffff;
+      border: 1.5px solid rgba(255, 255, 255, 0.9);
+      border-radius: 999px;
+      padding: 3px 9px;
+      font-size: 11px;
+      font-weight: 800;
+      white-space: nowrap;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+      pointer-events: none;
+    }
+    .tw-hero-box {
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 16px;
+      border: 1.5px solid #bae6fd;
+      background: #f0f9ff;
+    }
+    .tw-hero-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+    .tw-zone-badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: #ffffff;
+    }
+    .tw-next-date {
+      font-size: 20px;
+      font-weight: 800;
+      color: #0f172a;
+      margin: 4px 0;
+    }
+    .tw-next-meta {
+      font-size: 13px;
+      color: #334155;
+      margin: 0;
+    }
+    .tw-cal-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      gap: 8px;
+    }
+    .tw-cal-month {
+      font-size: 15px;
+      font-weight: 800;
+      color: #0f172a;
+    }
+    .tw-cal-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 4px;
+      text-align: center;
+    }
+    .tw-cal-dow {
+      font-size: 11px;
+      font-weight: 700;
+      color: #64748b;
+      padding: 4px 0;
+    }
+    .tw-cal-cell {
+      aspect-ratio: 1 / 1;
+      min-height: 38px;
+      border-radius: 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 600;
+      border: 1px solid #f1f5f9;
+      background: #ffffff;
+      color: #1e293b;
+      position: relative;
+    }
+    .tw-cal-cell.is-empty {
+      background: transparent;
+      border-color: transparent;
+    }
+    .tw-cal-cell.is-weekend {
+      background: #f8fafc;
+      color: #94a3b8;
+    }
+    .tw-cal-cell.is-holiday {
+      background: repeating-linear-gradient(
+        -45deg,
+        #1e293b,
+        #1e293b 5px,
+        #334155 5px,
+        #334155 10px
+      );
+      color: #ffffff;
+      font-weight: 800;
+      border-color: #0f172a;
+    }
+    .tw-cal-cell.is-today {
+      outline: 2px solid #0284c7;
+      outline-offset: -2px;
+    }
+    .tw-cal-subtag {
+      font-size: 9px;
+      font-weight: 800;
+      line-height: 1;
+      margin-top: 2px;
+      text-transform: uppercase;
+    }
+    .tw-cal-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid #e2e8f0;
+      font-size: 12px;
+      color: #475569;
+    }
+    .tw-legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 600;
+    }
+    .tw-legend-swatch {
+      width: 14px;
+      height: 14px;
+      border-radius: 4px;
+      display: inline-block;
+    }
+    .tw-holiday-list {
+      margin-top: 14px;
+      padding: 12px;
+      border-radius: 12px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+    }
+    .tw-holiday-list h4 {
+      margin: 0 0 8px 0;
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: #334155;
+    }
+    .tw-holiday-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      padding: 6px 8px;
+      border-radius: 8px;
+      background: #ffffff;
+      border-left: 4px solid #1e293b;
+      margin-bottom: 6px;
+    }
+    .tw-holiday-item:last-child {
+      margin-bottom: 0;
+    }
+  </style>
+
+  <!-- Header -->
+  <div class="tw-header">
+    <div class="tw-header-badge">City of Thompson • Public Works</div>
+    <h2>Curbside Garbage &amp; Recycling Schedule</h2>
+    <p>Select your neighborhood zone on the map or search your Thompson street to view your 5-day rotating collection schedule and download calendar reminders.</p>
+  </div>
+
+  <!-- Street Search -->
+  <div class="tw-search-card">
+    <div class="tw-search-row">
+      <div class="tw-search-input-wrap">
+        <input
+          id="tw-street-input"
+          class="tw-search-input"
+          type="text"
+          autocomplete="off"
+          placeholder="Search a Thompson street (e.g. Westwood Drive, Oak Street)..."
+          aria-label="Search a Thompson street (e.g. Westwood Drive, Oak Street)"
+        />
+        <div id="tw-suggestions" class="tw-suggestions"></div>
+      </div>
+      <button id="tw-search-btn" type="button" class="tw-btn tw-btn-primary">Find Zone</button>
+    </div>
+    <div id="tw-search-status" class="tw-search-status"></div>
+  </div>
+
+  <!-- Main Interactive Grid -->
+  <div class="tw-main-grid">
+    <!-- Left Column: Zone Map -->
+    <div class="tw-card">
+      <h3 class="tw-card-title">Collection Zone Map</h3>
+      <p class="tw-card-sub">Click any colored zone on the map or choose a day below.</p>
+      <div id="tw-zone-pills" class="tw-zone-pills"></div>
+      <div class="tw-map-wrap" id="tw-map-wrap">
+        <div id="tw-leaflet-map"></div>
+      </div>
+      <p style="margin: 10px 0 0 0; font-size: 12px; color: #64748b;">
+        Place garbage and recycling carts at the curb before <strong>8:00 a.m.</strong> (no earlier than 8:00 p.m. the evening before). No street parking on collection day.
+      </p>
+    </div>
+
+    <!-- Right Column: Selected Zone Schedule & Rotating Calendar -->
+    <div class="tw-card">
+      <div id="tw-hero-box" class="tw-hero-box">
+        <div class="tw-hero-top">
+          <div>
+            <span id="tw-hero-badge" class="tw-zone-badge" style="background-color: #0284c7;">Day 1 • Westwood</span>
+            <p id="tw-hero-subtitle" style="margin: 6px 0 0 0; font-size: 12px; font-weight: 700; color: #475569;">
+              Showing schedule for Westwood zone
+            </p>
+          </div>
+          <button id="tw-download-ics" type="button" class="tw-btn tw-btn-primary">
+            Download .ics
+          </button>
+        </div>
+        <div class="tw-next-date" id="tw-next-date">Loading next pickup...</div>
+        <p class="tw-next-meta" id="tw-next-meta"></p>
+      </div>
+
+      <!-- Monthly Calendar Navigation -->
+      <div class="tw-cal-nav">
+        <button id="tw-prev-month" type="button" class="tw-btn tw-btn-secondary" aria-label="Previous Month">&larr; Prev</button>
+        <div id="tw-cal-month" class="tw-cal-month">Month Year</div>
+        <button id="tw-next-month" type="button" class="tw-btn tw-btn-secondary" aria-label="Next Month">Next &rarr;</button>
+      </div>
+
+      <div id="tw-cal-grid" class="tw-cal-grid"></div>
+
+      <div class="tw-cal-legend">
+        <span class="tw-legend-item">
+          <span id="tw-legend-pickup-swatch" class="tw-legend-swatch" style="background: #0284c7;"></span>
+          Garbage &amp; Recycling Pickup
+        </span>
+        <span class="tw-legend-item">
+          <span class="tw-legend-swatch" style="background: repeating-linear-gradient(-45deg, #1e293b, #1e293b 4px, #334155 4px, #334155 8px);"></span>
+          Holiday (No Collection)
+        </span>
+      </div>
+
+      <div id="tw-holiday-list" class="tw-holiday-list"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  // Prevent double initialization if embedded multiple times
+  if (window.__thompsonWasteWidgetInitialized) return;
+  window.__thompsonWasteWidgetInitialized = true;
+
+  const THOMPSON_CENTER = [55.742263, -97.861873];
+  const THOMPSON_ZOOM = 14;
+  const GOOGLE_MY_MAPS_ID = '1mXIAAVb8XjkGUaMzZ41wshWUm_PAwrk';
+  const ARCGIS_PORTAL_BASE = 'https://thompson.maps.arcgis.com/sharing/rest/content/items';
+  const ARCGIS_APP_ID = '5c6ee6407ea643b8b961c0dff2114a10';
+
+  const WEEKDAY_NAMES = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+  const WEEKDAY_PLURAL = ['Sundays', 'Mondays', 'Tuesdays', 'Wednesdays', 'Thursdays', 'Fridays', 'Saturdays'];
+  const MONTH_NAMES = [
+    'January', 'February', 'March', 'April', 'May', 'June',
+    'July', 'August', 'September', 'October', 'November', 'December'
+  ];
+
+  // Zone metadata (Day 1 through Day 5)
+  const ZONE_META = {
+    1: {
+      day: 1,
+      name: 'Westwood',
+      shortName: 'Westwood',
+      color: '#0284c7',
+      fill: '#38bdf8',
+      softBg: '#f0f9ff',
+      softBorder: '#bae6fd',
+      labelLatLng: [55.7488, -97.8788]
+    },
+    2: {
+      day: 2,
+      name: 'Burntwood',
+      shortName: 'Burntwood',
+      color: '#059669',
+      fill: '#34d399',
+      softBg: '#ecfdf5',
+      softBorder: '#a7f3d0',
+      labelLatLng: [55.7445, -97.8655]
+    },
+    3: {
+      day: 3,
+      name: 'Deerwood & Riverside',
+      shortName: 'Deerwood / Riverside',
+      color: '#d97706',
+      fill: '#fbbf24',
+      softBg: '#fffbeb',
+      softBorder: '#fde68a',
+      labelLatLng: [55.7475, -97.8525]
+    },
+    4: {
+      day: 4,
+      name: 'Eastwood',
+      shortName: 'Eastwood',
+      color: '#7c3aed',
+      fill: '#a78bfa',
+      softBg: '#f5f3ff',
+      softBorder: '#ddd6fe',
+      labelLatLng: [55.7405, -97.8385]
+    },
+    5: {
+      day: 5,
+      name: 'Juniper, Southwood & BTC',
+      shortName: 'Juniper / Southwood',
+      color: '#e11d48',
+      fill: '#fb7185',
+      softBg: '#fff1f2',
+      softBorder: '#fecdd3',
+      labelLatLng: [55.7315, -97.8555]
+    }
+  };
+
+  // Built-in fallback polygons (replaced automatically by live Google My Maps KML when loaded)
+  const DEFAULT_ZONES_GEOJSON = {
+    type: 'FeatureCollection',
+    features: [
+      {
+        type: 'Feature',
+        properties: { zone: 1, name: 'Day 1 - Westwood' },
+        geometry: {
+          type: 'Polygon',
+          coordinates: [[
+            [-97.8935, 55.7545], [-97.8835, 55.7565], [-97.8725, 55.7548],
+            [-97.8698, 55.7495], [-97.8715, 55.7438], [-97.8785, 55.7422],
+            [-97.8878, 55.7435], [-97.8935, 55.7485], [-97.8935, 55.7545]
+          ]]
+        }
+      },
+      {
+        type: 'Feature',
+        properties: { zone: 2, name: 'Day 2 - Burntwood' },
+        geometry: {
+          type: 'Polygon',
+          coordinates: [[
+            [-97.8725, 55.7548], [-97.8605, 55.7532], [-97.8588, 55.7462],
+            [-97.8615, 55.7385], [-97.8712, 55.7382], [-97.8742, 55.7435],
+            [-97.8698, 55.7495], [-97.8725, 55.7548]
+          ]]
+        }
+      },
+      {
+        type: 'Feature',
+        properties: { zone: 3, name: 'Day 3 - Deerwood & Riverside' },
+        geometry: {
+          type: 'Polygon',
+          coordinates: [[
+            [-97.8605, 55.7532], [-97.8475, 55.7538], [-97.8428, 55.7485],
+            [-97.8455, 55.7428], [-97.8588, 55.7435], [-97.8588, 55.7462],
+            [-97.8605, 55.7532]
+          ]]
+        }
+      },
+      {
+        type: 'Feature',
+        properties: { zone: 4, name: 'Day 4 - Eastwood' },
+        geometry: {
+          type: 'Polygon',
+          coordinates: [[
+            [-97.8455, 55.7468], [-97.8325, 55.7475], [-97.8285, 55.7405],
+            [-97.8335, 55.7345], [-97.8462, 55.7355], [-97.8468, 55.7418],
+            [-97.8455, 55.7468]
+          ]]
+        }
+      },
+      {
+        type: 'Feature',
+        properties: { zone: 5, name: 'Day 5 - Juniper, Southwood & BTC' },
+        geometry: {
+          type: 'Polygon',
+          coordinates: [[
+            [-97.8712, 55.7382], [-97.8462, 55.7385], [-97.8445, 55.7275],
+            [-97.8565, 55.7248], [-97.8705, 55.7278], [-97.8712, 55.7382]
+          ]]
+        }
+      }
+    ]
+  };
+
+  // Built-in Thompson street directory for fast street lookup
+  const THOMPSON_STREETS = [
+    { label: 'Westwood Drive', zone: 1, lat: 55.7495, lng: -97.8825 },
+    { label: 'Wekusko Street', zone: 1, lat: 55.7472, lng: -97.8780 },
+    { label: 'Arctic Drive', zone: 1, lat: 55.7512, lng: -97.8805 },
+    { label: 'Polaris Place', zone: 1, lat: 55.7501, lng: -97.8860 },
+    { label: 'Waterloo Avenue', zone: 1, lat: 55.7465, lng: -97.8832 },
+    { label: 'Oak Street', zone: 2, lat: 55.7458, lng: -97.8650 },
+    { label: 'Princeton Drive', zone: 2, lat: 55.7435, lng: -97.8672 },
+    { label: 'Cornell Bay', zone: 2, lat: 55.7422, lng: -97.8645 },
+    { label: 'Harvard Avenue', zone: 2, lat: 55.7448, lng: -97.8630 },
+    { label: 'Nickel Road', zone: 2, lat: 55.7410, lng: -97.8685 },
+    { label: 'Deerwood Drive', zone: 3, lat: 55.7482, lng: -97.8520 },
+    { label: 'Riverside Drive', zone: 3, lat: 55.7498, lng: -97.8485 },
+    { label: 'Pike Crescent', zone: 3, lat: 55.7465, lng: -97.8540 },
+    { label: 'Trout Crescent', zone: 3, lat: 55.7455, lng: -97.8505 },
+    { label: 'Pickerel Crescent', zone: 3, lat: 55.7475, lng: -97.8465 },
+    { label: 'Eastwood Drive', zone: 4, lat: 55.7412, lng: -97.8382 },
+    { label: 'Hemlock Crescent', zone: 4, lat: 55.7425, lng: -97.8355 },
+    { label: 'Spruce Street', zone: 4, lat: 55.7392, lng: -97.8405 },
+    { label: 'Birch Street', zone: 4, lat: 55.7380, lng: -97.8365 },
+    { label: 'Poplar Avenue', zone: 4, lat: 55.7405, lng: -97.8425 },
+    { label: 'Juniper Drive', zone: 5, lat: 55.7335, lng: -97.8540 },
+    { label: 'Southwood Avenue', zone: 5, lat: 55.7305, lng: -97.8575 },
+    { label: 'Burntwood Trailer Court (BTC)', zone: 5, lat: 55.7285, lng: -97.8515 },
+    { label: 'Cree Road (South)', zone: 5, lat: 55.7345, lng: -97.8595 },
+    { label: 'Mystery Lake Road', zone: 2, lat: 55.7425, lng: -97.8615 }
+  ];
+
+  const today = new Date();
+  const state = {
+    selectedZone: 1,
+    viewYear: today.getFullYear(),
+    viewMonth: today.getMonth(),
+    zonesGeoJSON: DEFAULT_ZONES_GEOJSON,
+    map: null,
+    geoJsonLayer: null,
+    labelMarkers: [],
+    pinMarker: null
+  };
+
+  // Date Helpers
+  function toIsoDate(d) {
+    const y = d.getFullYear();
+    const m = String(d.getMonth() + 1).padStart(2, '0');
+    const day = String(d.getDate()).padStart(2, '0');
+    return `${y}-${m}-${day}`;
+  }
+
+  function makeLocalDate(y, m, d) {
+    return new Date(y, m, d, 12, 0, 0, 0);
+  }
+
+  function nthWeekdayOfMonth(year, monthIndex, weekday, nth) {
+    const first = makeLocalDate(year, monthIndex, 1);
+    const offset = (weekday - first.getDay() + 7) % 7;
+    return makeLocalDate(year, monthIndex, 1 + offset + (nth - 1) * 7);
+  }
+
+  function mondayBeforeMay25(year) {
+    const may24 = makeLocalDate(year, 4, 24);
+    const back = (may24.getDay() - 1 + 7) % 7;
+    return makeLocalDate(year, 4, 24 - back);
+  }
+
+  function computeGoodFriday(year) {
+    // Anonymous Gregorian Easter algorithm
+    const a = year % 19;
+    const b = Math.floor(year / 100);
+    const c = year % 100;
+    const d = Math.floor(b / 4);
+    const e = b % 4;
+    const f = Math.floor((b + 8) / 25);
+    const g = Math.floor((b - f + 1) / 3);
+    const h = (19 * a + b - d - g + 15) % 30;
+    const i = Math.floor(c / 4);
+    const k = c % 4;
+    const l = (32 + 2 * e + 2 * i - h - k) % 7;
+    const m = Math.floor((a + 11 * h + 22 * l) / 451);
+    const month = Math.floor((h + l - 7 * m + 114) / 31) - 1;
+    const day = ((h + l - 7 * m + 114) % 31) + 1;
+    return makeLocalDate(year, month, day - 2);
+  }
+
+  function observedWeekday(dateObj) {
+    const dow = dateObj.getDay();
+    if (dow === 6) return makeLocalDate(dateObj.getFullYear(), dateObj.getMonth(), dateObj.getDate() + 2);
+    if (dow === 0) return makeLocalDate(dateObj.getFullYear(), dateObj.getMonth(), dateObj.getDate() + 1);
+    return dateObj;
+  }
+
+  function getThompsonHolidaysForYear(year) {
+    const map = {};
+    const add = (dt, name) => {
+      if (dt.getDay() !== 0 && dt.getDay() !== 6) {
+        map[toIsoDate(dt)] = name;
+      }
+    };
+
+    add(observedWeekday(makeLocalDate(year, 0, 1)), "New Year's Day");
+    add(nthWeekdayOfMonth(year, 1, 1, 3), 'Louis Riel Day');
+    add(computeGoodFriday(year), 'Good Friday');
+    add(mondayBeforeMay25(year), 'Victoria Day');
+    add(observedWeekday(makeLocalDate(year, 5, 21)), 'National Indigenous Peoples Day');
+    add(observedWeekday(makeLocalDate(year, 6, 1)), 'Canada Day');
+    add(nthWeekdayOfMonth(year, 6, 5, 2), 'King Miner Day');
+    add(nthWeekdayOfMonth(year, 7, 1, 1), 'Terry Fox / Civic Holiday');
+    add(nthWeekdayOfMonth(year, 8, 1, 1), 'Labour Day');
+    add(observedWeekday(makeLocalDate(year, 8, 30)), 'National Day for Truth & Reconciliation');
+    add(nthWeekdayOfMonth(year, 9, 1, 2), 'Thanksgiving Day');
+    add(observedWeekday(makeLocalDate(year, 10, 11)), 'Remembrance Day');
+
+    const xmas = observedWeekday(makeLocalDate(year, 11, 25));
+    add(xmas, 'Christmas Day');
+    let boxing = observedWeekday(makeLocalDate(year, 11, 26));
+    if (toIsoDate(boxing) === toIsoDate(xmas)) {
+      boxing = makeLocalDate(xmas.getFullYear(), xmas.getMonth(), xmas.getDate() + 1);
+    }
+    add(boxing, 'Boxing Day');
+
+    return map;
+  }
+
+  // Build continuous 5-working-day rotation anchored to Jan 2, 2026 = Day 5 (Jan 5, 2026 = Day 1)
+  const holidayCache = {};
+  function getHolidayName(isoStr, year) {
+    if (!holidayCache[year]) {
+      holidayCache[year] = getThompsonHolidaysForYear(year);
+    }
+    return holidayCache[year][isoStr] || null;
+  }
+
+  function getZoneForDate(dateObj) {
+    const dow = dateObj.getDay();
+    if (dow === 0 || dow === 6) return { type: 'weekend' };
+    const iso = toIsoDate(dateObj);
+    const hol = getHolidayName(iso, dateObj.getFullYear());
+    if (hol) return { type: 'holiday', holidayName: hol };
+
+    // Anchor: Friday, Dec 4, 2026 is Day 5 (zero-based index 4)
+    const anchor = makeLocalDate(2026, 11, 4);
+    const anchorIndex = 4;
+    const target = makeLocalDate(dateObj.getFullYear(), dateObj.getMonth(), dateObj.getDate());
+    let workingSteps = 0;
+
+    if (target >= anchor) {
+      const cur = new Date(anchor);
+      while (cur < target) {
+        const d = cur.getDay();
+        if (d !== 0 && d !== 6 && !getHolidayName(toIsoDate(cur), cur.getFullYear())) {
+          workingSteps++;
+        }
+        cur.setDate(cur.getDate() + 1);
+      }
+      return { type: 'pickup', zone: ((anchorIndex + workingSteps) % 5) + 1 };
+    } else {
+      const cur = new Date(target);
+      while (cur < anchor) {
+        const d = cur.getDay();
+        if (d !== 0 && d !== 6 && !getHolidayName(toIsoDate(cur), cur.getFullYear())) {
+          workingSteps++;
+        }
+        cur.setDate(cur.getDate() + 1);
+      }
+      return { type: 'pickup', zone: (((anchorIndex - workingSteps) % 5) + 5) % 5 + 1 };
+    }
+  }
+
+  function findNextPickupDate(zoneNum, fromDate) {
+    const cur = makeLocalDate(fromDate.getFullYear(), fromDate.getMonth(), fromDate.getDate());
+    for (let i = 0; i < 30; i++) {
+      const info = getZoneForDate(cur);
+      if (info.type === 'pickup' && info.zone === zoneNum) {
+        return cur;
+      }
+      cur.setDate(cur.getDate() + 1);
+    }
+    return cur;
+  }
+
+  // Resolve Zone Number (1-5) from KML/ArcGIS feature properties
+  function resolveFeatureZone(props) {
+    const raw = `${props.zone || ''} ${props.name || ''} ${props.description || ''}`.toLowerCase();
+    if (raw.includes('day 1') || raw.includes('westwood')) return 1;
+    if (raw.includes('day 2') || raw.includes('burntwood') && !raw.includes('trailer')) return 2;
+    if (raw.includes('day 3') || raw.includes('deerwood') || raw.includes('riverside')) return 3;
+    if (raw.includes('day 4') || raw.includes('eastwood')) return 4;
+    if (raw.includes('day 5') || raw.includes('juniper') || raw.includes('southwood') || raw.includes('btc')) return 5;
+    const match = raw.match(/\b([1-5])\b/);
+    return match ? Number(match[1]) : 1;
+  }
+
+  // Parse Google My Maps KML text into GeoJSON FeatureCollection
+  function parseKmlToGeoJSON(kmlText) {
+    const parser = new DOMParser();
+    const xml = parser.parseFromString(kmlText, 'text/xml');
+    const placemarks = Array.from(xml.getElementsByTagName('Placemark'));
+    const features = [];
+
+    placemarks.forEach((pm) => {
+      const nameEl = pm.getElementsByTagName('name')[0];
+      const descEl = pm.getElementsByTagName('description')[0];
+      const name = nameEl ? nameEl.textContent.trim() : '';
+      const desc = descEl ? descEl.textContent.trim() : '';
+      const polygons = Array.from(pm.getElementsByTagName('Polygon'));
+
+      polygons.forEach((poly) => {
+        const rings = [];
+        const outer = poly.getElementsByTagName('outerBoundaryIs')[0];
+        if (outer) {
+          const coordEl = outer.getElementsByTagName('coordinates')[0];
+          if (coordEl) {
+            const ring = coordEl.textContent
+              .trim()
+              .split(/\s+/)
+              .map((pair) => pair.split(',').map(Number))
+              .filter((arr) => arr.length >= 2 && !isNaN(arr[0]) && !isNaN(arr[1]))
+              .map(([lng, lat]) => [lng, lat]);
+            if (ring.length >= 3) rings.push(ring);
+          }
+        }
+        const inners = Array.from(poly.getElementsByTagName('innerBoundaryIs'));
+        inners.forEach((inner) => {
+          const coordEl = inner.getElementsByTagName('coordinates')[0];
+          if (coordEl) {
+            const hole = coordEl.textContent
+              .trim()
+              .split(/\s+/)
+              .map((pair) => pair.split(',').map(Number))
+              .filter((arr) => arr.length >= 2 && !isNaN(arr[0]) && !isNaN(arr[1]))
+              .map(([lng, lat]) => [lng, lat]);
+            if (hole.length >= 3) rings.push(hole);
+          }
+        });
+
+        if (rings.length > 0) {
+          const zone = resolveFeatureZone({ name, description: desc });
+          features.push({
+            type: 'Feature',
+            properties: { zone, name, description: desc },
+            geometry: { type: 'Polygon', coordinates: rings }
+          });
+        }
+      });
+    });
+
+    return { type: 'FeatureCollection', features };
+  }
+
+  async function syncFromGoogleMyMaps(mid) {
+    if (!mid) return false;
+    const rawKmlUrl = `https://www.google.com/maps/d/kml?mid=${encodeURIComponent(mid)}&forcekml=1`;
+    const candidateUrls = [
+      rawKmlUrl,
+      `https://api.allorigins.win/raw?url=${encodeURIComponent(rawKmlUrl)}`,
+      `https://corsproxy.io/?${encodeURIComponent(rawKmlUrl)}`
+    ];
+
+    for (const url of candidateUrls) {
+      try {
+        const res = await fetch(url);
+        if (!res.ok) continue;
+        const kmlText = await res.text();
+        if (!kmlText || !kmlText.includes('<Placemark')) continue;
+        const fc = parseKmlToGeoJSON(kmlText);
+        if (fc.features.length > 0) {
+          state.zonesGeoJSON = fc;
+          drawZonePolygons();
+          if (state.geoJsonLayer && state.map) {
+            const b = state.geoJsonLayer.getBounds();
+            if (b && b.isValid()) state.map.fitBounds(b, { padding: [20, 20] });
+          }
+          return true;
+        }
+      } catch (err) {
+        // Try next candidate URL
+      }
+    }
+    return false;
+  }
+
+  // Load Leaflet dynamically if not already present in host CMS
+  function ensureLeafletLoaded() {
+    return new Promise((resolve) => {
+      if (window.L && typeof window.L.map === 'function') {
+        resolve(true);
+        return;
+      }
+      const cssHref = 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css';
+      if (!document.querySelector(`link[href="${cssHref}"]`)) {
+        const link = document.createElement('link');
+        link.rel = 'stylesheet';
+        link.href = cssHref;
+        document.head.appendChild(link);
+      }
+      const scriptSrc = 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js';
+      const existing = document.querySelector(`script[src="${scriptSrc}"]`);
+      if (existing) {
+        existing.addEventListener('load', () => resolve(true));
+        existing.addEventListener('error', () => resolve(false));
+        return;
+      }
+      const script = document.createElement('script');
+      script.src = scriptSrc;
+      script.onload = () => resolve(true);
+      script.onerror = () => resolve(false);
+      document.head.appendChild(script);
+    });
+  }
+
+  function drawZonePolygons() {
+    if (!state.map || !window.L) return;
+    if (state.geoJsonLayer) {
+      state.map.removeLayer(state.geoJsonLayer);
+    }
+    state.labelMarkers.forEach((m) => state.map.removeLayer(m));
+    state.labelMarkers = [];
+
+    const labeledZones = new Set();
+
+    state.geoJsonLayer = L.geoJSON(state.zonesGeoJSON, {
+      style: (feature) => {
+        const z = resolveFeatureZone(feature.properties || {});
+        const meta = ZONE_META[z] || ZONE_META[1];
+        const isSelected = z === state.selectedZone;
+        return {
+          color: meta.color,
+          weight: isSelected ? 3.5 : 2,
+          opacity: 1,
+          fillColor: meta.fill,
+          fillOpacity: isSelected ? 0.45 : 0.25
+        };
+      },
+      onEachFeature: (feature, layer) => {
+        const z = resolveFeatureZone(feature.properties || {});
+        const meta = ZONE_META[z] || ZONE_META[1];
+
+        layer.on('click', () => {
+          selectZone(z, `Showing schedule for ${meta.name} zone`);
+        });
+
+        if (!labeledZones.has(z)) {
+          labeledZones.add(z);
+          let center = meta.labelLatLng;
+          try {
+            const b = layer.getBounds();
+            if (b && b.isValid()) {
+              center = [b.getCenter().lat, b.getCenter().lng];
+            }
+          } catch (e) {}
+
+          const icon = L.divIcon({
+            className: '',
+            html: `<span class="tw-zone-map-label" style="border-color:${meta.color};">Day ${z} • ${meta.shortName}</span>`,
+            iconSize: [130, 24],
+            iconAnchor: [65, 12]
+          });
+          const marker = L.marker(center, { icon, interactive: false }).addTo(state.map);
+          state.labelMarkers.push(marker);
+        }
+      }
+    }).addTo(state.map);
+  }
+
+  async function initMap() {
+    const ok = await ensureLeafletLoaded();
+    const mapContainer = document.getElementById('tw-leaflet-map');
+    if (!ok || !mapContainer || !window.L) return;
+
+    state.map = L.map(mapContainer, {
+      center: THOMPSON_CENTER,
+      zoom: THOMPSON_ZOOM,
+      renderer: L.svg()
+    });
+
+    const esriStreets = L.tileLayer(
+      'https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}',
+      {
+        attribution: 'Tiles &copy; Esri &mdash; City of Thompson',
+        maxZoom: 18
+      }
+    );
+    const cartoVoyager = L.tileLayer(
+      'https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png',
+      {
+        attribution: '&copy; CARTO',
+        subdomains: 'abcd',
+        maxZoom: 19
+      }
+    );
+
+    esriStreets.on('tileerror', () => {
+      if (!state.map.hasLayer(cartoVoyager)) {
+        cartoVoyager.addTo(state.map);
+      }
+    });
+    esriStreets.addTo(state.map);
+
+    drawZonePolygons();
+
+    if (typeof ResizeObserver !== 'undefined') {
+      const wrap = document.getElementById('tw-map-wrap');
+      if (wrap) {
+        new ResizeObserver(() => {
+          if (state.map) state.map.invalidateSize();
+        }).observe(wrap);
+      }
+    }
+
+    // Attempt live KML load from Google My Maps
+    syncFromGoogleMyMaps(GOOGLE_MY_MAPS_ID);
+  }
+
+  function renderZonePills() {
+    const container = document.getElementById('tw-zone-pills');
+    if (!container) return;
+    container.innerHTML = '';
+
+    Object.values(ZONE_META).forEach((meta) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'tw-zone-pill';
+      const active = meta.day === state.selectedZone;
+      if (active) {
+        btn.style.backgroundColor = meta.softBg;
+        btn.style.borderColor = meta.color;
+        btn.style.color = '#0f172a';
+      }
+      btn.innerHTML = `<span class="tw-zone-dot" style="background:${meta.color};"></span>Day ${meta.day}: ${meta.shortName}`;
+      btn.addEventListener('click', () => {
+        selectZone(meta.day, `Showing schedule for ${meta.name} zone`);
+      });
+      container.appendChild(btn);
+    });
+  }
+
+  function renderHeroAndCalendar() {
+    const meta = ZONE_META[state.selectedZone] || ZONE_META[1];
+    const heroBox = document.getElementById('tw-hero-box');
+    const heroBadge = document.getElementById('tw-hero-badge');
+    const nextDateEl = document.getElementById('tw-next-date');
+    const nextMetaEl = document.getElementById('tw-next-meta');
+    const legendSwatch = document.getElementById('tw-legend-pickup-swatch');
+
+    if (heroBox) {
+      heroBox.style.backgroundColor = meta.softBg;
+      heroBox.style.borderColor = meta.softBorder;
+    }
+    if (heroBadge) {
+      heroBadge.style.backgroundColor = meta.color;
+      heroBadge.textContent = `Day ${meta.day} • ${meta.name}`;
+    }
+    if (legendSwatch) {
+      legendSwatch.style.backgroundColor = meta.color;
+    }
+
+    const nextPickup = findNextPickupDate(state.selectedZone, today);
+    const formattedDate = `${WEEKDAY_NAMES[nextPickup.getDay()]}, ${MONTH_NAMES[nextPickup.getMonth()]} ${nextPickup.getDate()}, ${nextPickup.getFullYear()}`;
+    const diffDays = Math.round(
+      (makeLocalDate(nextPickup.getFullYear(), nextPickup.getMonth(), nextPickup.getDate()) -
+        makeLocalDate(today.getFullYear(), today.getMonth(), today.getDate())) /
+        86400000
+    );
+    const relLabel = diffDays === 0 ? 'Today' : diffDays === 1 ? 'Tomorrow' : `In ${diffDays} days`;
+
+    if (nextDateEl) nextDateEl.textContent = formattedDate;
+    if (nextMetaEl) {
+      nextMetaEl.textContent = `${relLabel} • Currently collecting on ${WEEKDAY_PLURAL[nextPickup.getDay()]} until the next weekday holiday shifts the rotation.`;
+    }
+
+    // Calendar Header
+    const monthTitle = document.getElementById('tw-cal-month');
+    if (monthTitle) {
+      monthTitle.textContent = `${MONTH_NAMES[state.viewMonth]} ${state.viewYear}`;
+    }
+
+    // Calendar Grid
+    const grid = document.getElementById('tw-cal-grid');
+    if (!grid) return;
+    grid.innerHTML = '';
+
+    ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].forEach((dow) => {
+      const el = document.createElement('div');
+      el.className = 'tw-cal-dow';
+      el.textContent = dow;
+      grid.appendChild(el);
+    });
+
+    const firstDay = makeLocalDate(state.viewYear, state.viewMonth, 1).getDay();
+    const daysInMonth = new Date(state.viewYear, state.viewMonth + 1, 0).getDate();
+    const todayIso = toIsoDate(today);
+    const monthHolidays = [];
+
+    for (let i = 0; i < firstDay; i++) {
+      const empty = document.createElement('div');
+      empty.className = 'tw-cal-cell is-empty';
+      grid.appendChild(empty);
+    }
+
+    for (let dayNum = 1; dayNum <= daysInMonth; dayNum++) {
+      const dt = makeLocalDate(state.viewYear, state.viewMonth, dayNum);
+      const iso = toIsoDate(dt);
+      const info = getZoneForDate(dt);
+      const cell = document.createElement('div');
+      cell.className = 'tw-cal-cell';
+
+      if (iso === todayIso) cell.classList.add('is-today');
+
+      if (info.type === 'weekend') {
+        cell.classList.add('is-weekend');
+        cell.innerHTML = `<span>${dayNum}</span>`;
+      } else if (info.type === 'holiday') {
+        cell.classList.add('is-holiday');
+        cell.title = `${info.holidayName} (No Collection)`;
+        cell.innerHTML = `<span>${dayNum}</span><span class="tw-cal-subtag">Holiday</span>`;
+        monthHolidays.push({ dateStr: `${MONTH_NAMES[state.viewMonth]} ${dayNum}`, name: info.holidayName });
+      } else if (info.type === 'pickup' && info.zone === state.selectedZone) {
+        cell.style.backgroundColor = meta.color;
+        cell.style.borderColor = meta.color;
+        cell.style.color = '#ffffff';
+        cell.style.fontWeight = '800';
+        cell.innerHTML = `<span>${dayNum}</span><span class="tw-cal-subtag">Pickup</span>`;
+      } else {
+        cell.innerHTML = `<span>${dayNum}</span>`;
+      }
+
+      grid.appendChild(cell);
+    }
+
+    // Holiday List for the viewed month
+    const holContainer = document.getElementById('tw-holiday-list');
+    if (holContainer) {
+      if (monthHolidays.length === 0) {
+        holContainer.innerHTML = `<h4>Holidays in ${MONTH_NAMES[state.viewMonth]} ${state.viewYear}</h4><p style="margin:0;font-size:12px;color:#64748b;">No weekday holidays pause collection this month.</p>`;
+      } else {
+        const itemsHtml = monthHolidays
+          .map(
+            (h) =>
+              `<div class="tw-holiday-item"><strong>${h.name}</strong><span>${h.dateStr} • Rotation shifts +1 weekday</span></div>`
+          )
+          .join('');
+        holContainer.innerHTML = `<h4>Holidays in ${MONTH_NAMES[state.viewMonth]} ${state.viewYear}</h4>${itemsHtml}`;
+      }
+    }
+  }
+
+  function selectZone(zoneNum, subtitleText) {
+    state.selectedZone = zoneNum;
+    const subEl = document.getElementById('tw-hero-subtitle');
+    if (subEl && subtitleText) subEl.textContent = subtitleText;
+    renderZonePills();
+    renderHeroAndCalendar();
+    drawZonePolygons();
+  }
+
+  function setupSearch() {
+    const input = document.getElementById('tw-street-input');
+    const suggestions = document.getElementById('tw-suggestions');
+    const status = document.getElementById('tw-search-status');
+    const searchBtn = document.getElementById('tw-search-btn');
+    if (!input || !suggestions) return;
+
+    const applyStreetMatch = (entry) => {
+      input.value = entry.label;
+      suggestions.style.display = 'none';
+      const meta = ZONE_META[entry.zone];
+      selectZone(entry.zone, `Showing schedule for ${meta.name} zone`);
+      if (status) {
+        status.style.display = 'block';
+        status.innerHTML = `Matched <strong>${entry.label}</strong> &rarr; <strong>Day ${entry.zone} (${meta.name})</strong>`;
+      }
+      if (state.map && window.L && entry.lat && entry.lng) {
+        if (state.pinMarker) state.map.removeLayer(state.pinMarker);
+        state.pinMarker = L.marker([entry.lat, entry.lng]).addTo(state.map);
+        state.map.setView([entry.lat, entry.lng], 15);
+      }
+    };
+
+    const renderMatches = (query) => {
+      const q = query.trim().toLowerCase();
+      if (!q) {
+        suggestions.style.display = 'none';
+        return;
+      }
+      const matches = THOMPSON_STREETS.filter((s) => s.label.toLowerCase().includes(q));
+      if (matches.length === 0) {
+        suggestions.style.display = 'none';
+        return;
+      }
+      suggestions.innerHTML = '';
+      matches.slice(0, 7).forEach((m) => {
+        const row = document.createElement('div');
+        row.className = 'tw-suggestion-item';
+        row.innerHTML = `<span>${m.label}</span><strong style="color:${ZONE_META[m.zone].color};">Day ${m.zone}</strong>`;
+        row.addEventListener('click', () => applyStreetMatch(m));
+        suggestions.appendChild(row);
+      });
+      suggestions.style.display = 'block';
+    };
+
+    input.addEventListener('input', () => renderMatches(input.value));
+    input.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        const q = input.value.trim().toLowerCase();
+        const hit = THOMPSON_STREETS.find((s) => s.label.toLowerCase().includes(q));
+        if (hit) applyStreetMatch(hit);
+      }
+    });
+
+    if (searchBtn) {
+      searchBtn.addEventListener('click', () => {
+        const q = input.value.trim().toLowerCase();
+        const hit = THOMPSON_STREETS.find((s) => s.label.toLowerCase().includes(q));
+        if (hit) {
+          applyStreetMatch(hit);
+        } else if (status) {
+          status.style.display = 'block';
+          status.textContent = 'Street not found in quick list — click your neighborhood directly on the map below.';
+        }
+      });
+    }
+
+    document.addEventListener('click', (e) => {
+      if (!e.target.closest('.tw-search-input-wrap')) {
+        suggestions.style.display = 'none';
+      }
+    });
+  }
+
+  function downloadIcs() {
+    const meta = ZONE_META[state.selectedZone] || ZONE_META[1];
+    const start = makeLocalDate(today.getFullYear(), today.getMonth(), today.getDate());
+    const end = makeLocalDate(today.getFullYear() + 1, 11, 31);
+    const lines = [
+      'BEGIN:VCALENDAR',
+      'VERSION:2.0',
+      'PRODID:-//City of Thompson//Curbside Waste Schedule//EN',
+      'CALSCALE:GREGORIAN'
+    ];
+
+    const cur = new Date(start);
+    while (cur <= end) {
+      const info = getZoneForDate(cur);
+      if (info.type === 'pickup' && info.zone === state.selectedZone) {
+        const y = cur.getFullYear();
+        const m = String(cur.getMonth() + 1).padStart(2, '0');
+        const d = String(cur.getDate()).padStart(2, '0');
+        const nextDay = makeLocalDate(y, cur.getMonth(), cur.getDate() + 1);
+        const ny = nextDay.getFullYear();
+        const nm = String(nextDay.getMonth() + 1).padStart(2, '0');
+        const nd = String(nextDay.getDate()).padStart(2, '0');
+
+        lines.push(
+          'BEGIN:VEVENT',
+          `UID:thompson-day${meta.day}-${y}${m}${d}@thompson.ca`,
+          `DTSTAMP:${y}${m}${d}T080000Z`,
+          `DTSTART;VALUE=DATE:${y}${m}${d}`,
+          `DTEND;VALUE=DATE:${ny}${nm}${nd}`,
+          `SUMMARY:Garbage & Recycling Pickup (Day ${meta.day} - ${meta.name})`,
+          'DESCRIPTION:Place garbage and recycling carts at the curb before 8:00 a.m. No street parking on collection day.',
+          'END:VEVENT'
+        );
+      }
+      cur.setDate(cur.getDate() + 1);
+    }
+
+    lines.push('END:VCALENDAR');
+    const blob = new Blob([lines.join('\r\n')], { type: 'text/calendar;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `Thompson-Waste-Schedule-Day${meta.day}.ics`;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  }
+
+  function bootstrap() {
+    renderZonePills();
+    renderHeroAndCalendar();
+    setupSearch();
+    initMap();
+
+    const prevBtn = document.getElementById('tw-prev-month');
+    const nextBtn = document.getElementById('tw-next-month');
+    const icsBtn = document.getElementById('tw-download-ics');
+
+    if (prevBtn) {
+      prevBtn.addEventListener('click', () => {
+        state.viewMonth--;
+        if (state.viewMonth < 0) {
+          state.viewMonth = 11;
+          state.viewYear--;
+        }
+        renderHeroAndCalendar();
+      });
+    }
+
+    if (nextBtn) {
+      nextBtn.addEventListener('click', () => {
+        state.viewMonth++;
+        if (state.viewMonth > 11) {
+          state.viewMonth = 0;
+          state.viewYear++;
+        }
+        renderHeroAndCalendar();
+      });
+    }
+
+    if (icsBtn) {
+      icsBtn.addEventListener('click', downloadIcs);
+    }
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', bootstrap);
+  } else {
+    bootstrap();
+  }
+})();
+</script>
