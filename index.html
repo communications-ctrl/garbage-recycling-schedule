@@ -1,3 +1,4 @@
+<!-- City of Thompson — Curbside Garbage & Recycling Interactive Schedule (Catalis CMS Embeddable Widget) -->
 <div id="thompson-waste-app-root" class="tw-app-root">
   <style>
     .tw-app-root {
@@ -46,40 +47,6 @@
       color: #cbd5e1;
       line-height: 1.5;
     }
-    .tw-search-card {
-      background: #ffffff;
-      border: 1px solid #e2e8f0;
-      border-radius: 16px;
-      padding: 14px 16px;
-      margin-bottom: 18px;
-      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.04);
-      position: relative;
-    }
-    .tw-search-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      align-items: center;
-    }
-    .tw-search-input-wrap {
-      position: relative;
-      flex: 1 1 260px;
-    }
-    .tw-search-input {
-      width: 100%;
-      padding: 12px 14px;
-      font-size: 14px;
-      border: 1px solid #cbd5e1;
-      border-radius: 12px;
-      background: #f8fafc;
-      color: #0f172a;
-      outline: none;
-    }
-    .tw-search-input:focus {
-      border-color: #0284c7;
-      background: #ffffff;
-      box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.15);
-    }
     .tw-btn {
       display: inline-flex;
       align-items: center;
@@ -107,38 +74,6 @@
     }
     .tw-btn-secondary:hover {
       background: #e2e8f0;
-    }
-    .tw-suggestions {
-      position: absolute;
-      left: 0;
-      right: 0;
-      top: calc(100% + 6px);
-      background: #ffffff;
-      border: 1px solid #cbd5e1;
-      border-radius: 12px;
-      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.14);
-      z-index: 1200;
-      max-height: 240px;
-      overflow-y: auto;
-      display: none;
-    }
-    .tw-suggestion-item {
-      padding: 10px 14px;
-      font-size: 13px;
-      cursor: pointer;
-      border-bottom: 1px solid #f1f5f9;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-    .tw-suggestion-item:hover {
-      background: #f0f9ff;
-    }
-    .tw-search-status {
-      margin-top: 8px;
-      font-size: 13px;
-      color: #475569;
-      display: none;
     }
     .tw-main-grid {
       display: grid;
@@ -386,26 +321,7 @@
   <div class="tw-header">
     <div class="tw-header-badge">City of Thompson • Public Works</div>
     <h2>Curbside Garbage &amp; Recycling Schedule</h2>
-    <p>Select your neighborhood zone on the map or search your Thompson street to view your 5-day rotating collection schedule and download calendar reminders.</p>
-  </div>
-
-  <!-- Street Search -->
-  <div class="tw-search-card">
-    <div class="tw-search-row">
-      <div class="tw-search-input-wrap">
-        <input
-          id="tw-street-input"
-          class="tw-search-input"
-          type="text"
-          autocomplete="off"
-          placeholder="Search a Thompson street (e.g. Westwood Drive, Oak Street)..."
-          aria-label="Search a Thompson street (e.g. Westwood Drive, Oak Street)"
-        />
-        <div id="tw-suggestions" class="tw-suggestions"></div>
-      </div>
-      <button id="tw-search-btn" type="button" class="tw-btn tw-btn-primary">Find Zone</button>
-    </div>
-    <div id="tw-search-status" class="tw-search-status"></div>
+    <p>Select your neighborhood zone on the map or choose your collection day below to view your 5-day rotating schedule and download calendar reminders.</p>
   </div>
 
   <!-- Main Interactive Grid -->
@@ -605,35 +521,6 @@
     ]
   };
 
-  // Built-in Thompson street directory for fast street lookup
-  const THOMPSON_STREETS = [
-    { label: 'Westwood Drive', zone: 1, lat: 55.7495, lng: -97.8825 },
-    { label: 'Wekusko Street', zone: 1, lat: 55.7472, lng: -97.8780 },
-    { label: 'Arctic Drive', zone: 1, lat: 55.7512, lng: -97.8805 },
-    { label: 'Polaris Place', zone: 1, lat: 55.7501, lng: -97.8860 },
-    { label: 'Waterloo Avenue', zone: 1, lat: 55.7465, lng: -97.8832 },
-    { label: 'Oak Street', zone: 2, lat: 55.7458, lng: -97.8650 },
-    { label: 'Princeton Drive', zone: 2, lat: 55.7435, lng: -97.8672 },
-    { label: 'Cornell Bay', zone: 2, lat: 55.7422, lng: -97.8645 },
-    { label: 'Harvard Avenue', zone: 2, lat: 55.7448, lng: -97.8630 },
-    { label: 'Nickel Road', zone: 2, lat: 55.7410, lng: -97.8685 },
-    { label: 'Deerwood Drive', zone: 3, lat: 55.7482, lng: -97.8520 },
-    { label: 'Riverside Drive', zone: 3, lat: 55.7498, lng: -97.8485 },
-    { label: 'Pike Crescent', zone: 3, lat: 55.7465, lng: -97.8540 },
-    { label: 'Trout Crescent', zone: 3, lat: 55.7455, lng: -97.8505 },
-    { label: 'Pickerel Crescent', zone: 3, lat: 55.7475, lng: -97.8465 },
-    { label: 'Eastwood Drive', zone: 4, lat: 55.7412, lng: -97.8382 },
-    { label: 'Hemlock Crescent', zone: 4, lat: 55.7425, lng: -97.8355 },
-    { label: 'Spruce Street', zone: 4, lat: 55.7392, lng: -97.8405 },
-    { label: 'Birch Street', zone: 4, lat: 55.7380, lng: -97.8365 },
-    { label: 'Poplar Avenue', zone: 4, lat: 55.7405, lng: -97.8425 },
-    { label: 'Juniper Drive', zone: 5, lat: 55.7335, lng: -97.8540 },
-    { label: 'Southwood Avenue', zone: 5, lat: 55.7305, lng: -97.8575 },
-    { label: 'Burntwood Trailer Court (BTC)', zone: 5, lat: 55.7285, lng: -97.8515 },
-    { label: 'Cree Road (South)', zone: 5, lat: 55.7345, lng: -97.8595 },
-    { label: 'Mystery Lake Road', zone: 2, lat: 55.7425, lng: -97.8615 }
-  ];
-
   const today = new Date();
   const state = {
     selectedZone: 1,
@@ -642,8 +529,7 @@
     zonesGeoJSON: DEFAULT_ZONES_GEOJSON,
     map: null,
     geoJsonLayer: null,
-    labelMarkers: [],
-    pinMarker: null
+    labelMarkers: []
   };
 
   // Date Helpers
@@ -1160,81 +1046,6 @@
     drawZonePolygons();
   }
 
-  function setupSearch() {
-    const input = document.getElementById('tw-street-input');
-    const suggestions = document.getElementById('tw-suggestions');
-    const status = document.getElementById('tw-search-status');
-    const searchBtn = document.getElementById('tw-search-btn');
-    if (!input || !suggestions) return;
-
-    const applyStreetMatch = (entry) => {
-      input.value = entry.label;
-      suggestions.style.display = 'none';
-      const meta = ZONE_META[entry.zone];
-      selectZone(entry.zone, `Showing schedule for ${meta.name} zone`);
-      if (status) {
-        status.style.display = 'block';
-        status.innerHTML = `Matched <strong>${entry.label}</strong> &rarr; <strong>Day ${entry.zone} (${meta.name})</strong>`;
-      }
-      if (state.map && window.L && entry.lat && entry.lng) {
-        if (state.pinMarker) state.map.removeLayer(state.pinMarker);
-        state.pinMarker = L.marker([entry.lat, entry.lng]).addTo(state.map);
-        state.map.setView([entry.lat, entry.lng], 15);
-      }
-    };
-
-    const renderMatches = (query) => {
-      const q = query.trim().toLowerCase();
-      if (!q) {
-        suggestions.style.display = 'none';
-        return;
-      }
-      const matches = THOMPSON_STREETS.filter((s) => s.label.toLowerCase().includes(q));
-      if (matches.length === 0) {
-        suggestions.style.display = 'none';
-        return;
-      }
-      suggestions.innerHTML = '';
-      matches.slice(0, 7).forEach((m) => {
-        const row = document.createElement('div');
-        row.className = 'tw-suggestion-item';
-        row.innerHTML = `<span>${m.label}</span><strong style="color:${ZONE_META[m.zone].color};">Day ${m.zone}</strong>`;
-        row.addEventListener('click', () => applyStreetMatch(m));
-        suggestions.appendChild(row);
-      });
-      suggestions.style.display = 'block';
-    };
-
-    input.addEventListener('input', () => renderMatches(input.value));
-    input.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter') {
-        e.preventDefault();
-        const q = input.value.trim().toLowerCase();
-        const hit = THOMPSON_STREETS.find((s) => s.label.toLowerCase().includes(q));
-        if (hit) applyStreetMatch(hit);
-      }
-    });
-
-    if (searchBtn) {
-      searchBtn.addEventListener('click', () => {
-        const q = input.value.trim().toLowerCase();
-        const hit = THOMPSON_STREETS.find((s) => s.label.toLowerCase().includes(q));
-        if (hit) {
-          applyStreetMatch(hit);
-        } else if (status) {
-          status.style.display = 'block';
-          status.textContent = 'Street not found in quick list — click your neighborhood directly on the map below.';
-        }
-      });
-    }
-
-    document.addEventListener('click', (e) => {
-      if (!e.target.closest('.tw-search-input-wrap')) {
-        suggestions.style.display = 'none';
-      }
-    });
-  }
-
   function downloadIcs() {
     const meta = ZONE_META[state.selectedZone] || ZONE_META[1];
     const start = makeLocalDate(today.getFullYear(), today.getMonth(), today.getDate());
@@ -1287,7 +1098,6 @@
   function bootstrap() {
     renderZonePills();
     renderHeroAndCalendar();
-    setupSearch();
     initMap();
 
     const prevBtn = document.getElementById('tw-prev-month');
